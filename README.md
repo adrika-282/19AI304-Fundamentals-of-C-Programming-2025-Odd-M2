@@ -56,7 +56,67 @@
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    float m1, m2, m3, average;
+    // Small epsilon value for safe floating-point boundary comparisons
+    const float EPS = 1e-5f;
+
+    // Input marks for three subjects
+    printf("Enter marks for Subject 1 (0-100): ");
+    if (scanf("%f", &m1) != 1) return 1;
+
+    printf("Enter marks for Subject 2 (0-100): ");
+    if (scanf("%f", &m2) != 1) return 1;
+
+    printf("Enter marks for Subject 3 (0-100): ");
+    if (scanf("%f", &m3) != 1) return 1;
+
+    // Validate that marks are within the valid 0 to 100 range
+    if (m1 < 0.0f || m1 > 100.0f || 
+        m2 < 0.0f || m2 > 100.0f || 
+        m3 < 0.0f || m3 > 100.0f) {
+        printf("\nError: Marks must be between 0 and 100.\n");
+        return 1;
+    }
+
+    // Calculate average using float division (3.0f)
+    average = (m1 + m2 + m3) / 3.0f;
+    printf("\nAverage Marks: %.2f\n", average);
+
+    // Determine grade using nested if-else with safe epsilon comparisons
+    if (average >= 90.0f - EPS) {
+        printf("Grade: A+\n");
+    } else {
+        if (average >= 80.0f - EPS) {
+            printf("Grade: A\n");
+        } else {
+            if (average >= 70.0f - EPS) {
+                printf("Grade: B\n");
+            } else {
+                if (average >= 60.0f - EPS) {
+                    printf("Grade: C\n");
+                } else {
+                    if (average >= 50.0f - EPS) {
+                        printf("Grade: D\n");
+                    } else {
+                        printf("Grade: F (Fail)\n");
+                    }
+                }
+            }
+        }
+    }
+
+    return 0;
+}
 # Output:
+Enter marks for Subject 1 (0-100): 85
+Enter marks for Subject 2 (0-100): 78.5
+Enter marks for Subject 3 (0-100): 76.5
+
+Average Marks: 80.00
+Grade: A
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +148,35 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+#include <stdio.h>
+
+int main() {
+    int number = 15;
+    int i;
+
+    printf("Multiplication Table of %d:\n", number);
+    printf("---------------------------\n");
+
+    // Loop from 1 to 10
+    for (i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", number, i, number * i);
+    }
+
+    return 0;
+}
 # Output:
+Multiplication Table of 15:
+---------------------------
+15 x 1 = 15
+15 x 2 = 30
+15 x 3 = 45
+15 x 4 = 60
+15 x 5 = 75
+15 x 6 = 90
+15 x 7 = 105
+15 x 8 = 120
+15 x 9 = 135
+15 x 10 = 150
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +219,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num, i = 2;
+    int isPrime = 1; // Assume the number is prime initially
+
+    printf("Enter a positive integer: ");
+    if (scanf("%d", &num) != 1) {
+        return 1;
+    }
+
+    // 0, 1, and negative numbers are not prime
+    if (num <= 1) {
+        isPrime = 0;
+    } else {
+        // Check for factors from 2 up to num / 2 using a while loop
+        while (i <= num / 2) {
+            if (num % i == 0) {
+                isPrime = 0; // Found a divisor, so it's not prime
+                break;       // Exit the loop early
+            }
+            i++;
+        }
+    }
+
+    if (isPrime == 1) {
+        printf("%d is a Prime number.\n", num);
+    } else {
+        printf("%d is NOT a Prime number.\n", num);
+    }
+
+    return 0;
+}
 # Output:
+Enter a positive integer: 29
+29 is a Prime number.
+Enter a positive integer: 18
+18 is NOT a Prime number.
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -179,7 +304,36 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n, i, j;
+
+    printf("Enter the number of rows (n): ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Please enter a positive integer.\n");
+        return 1;
+    }
+
+    // Outer loop controls the number of rows
+    for (i = 1; i <= n; i++) {
+        // Inner loop prints numbers from 1 to i in each row
+        for (j = 1; j <= i; j++) {
+            printf("%d ", j);
+        }
+        // Move to the next line after completing a row
+        printf("\n");
+    }
+
+    return 0;
+}
 # Output:
+Enter the number of rows (n): 5
+1 
+1 2 
+1 2 3 
+1 2 3 4 
+1 2 3 4 5
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -232,6 +386,41 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+### program:
+#include <stdio.h>
+
+int main() {
+    int i, j;
+
+    // Outer loop runs through row values from 1 to 7
+    for (i = 1; i <= 7; i++) {
+        // Increasing sequence from row value (i) up to 7
+        for (j = i; j <= 7; j++) {
+            printf("%d ", j);
+        }
+
+        // Print 0 in the center
+        printf("0 ");
+
+        // Decreasing sequence from 7 back down to row value (i)
+        for (j = 7; j >= i; j--) {
+            printf("%d ", j);
+        }
+
+        // Move to the next line after completing the row
+        printf("\n");
+    }
+
+    return 0;
+}
+### output:
+1 2 3 4 5 6 7 0 7 6 5 4 3 2 1 
+2 3 4 5 6 7 0 7 6 5 4 3 2 
+3 4 5 6 7 0 7 6 5 4 3 
+4 5 6 7 0 7 6 5 4 
+5 6 7 0 7 6 5 
+6 7 0 7 6 
+7 0 7
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
